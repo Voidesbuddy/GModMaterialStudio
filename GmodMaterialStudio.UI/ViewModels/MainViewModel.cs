@@ -75,6 +75,11 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         {
             OnPropertyChanged(nameof(HasItems));
             OnPropertyChanged(nameof(SelectedSummary));
+
+            // Кнопка экспорта доступна ровно тогда, когда в списке есть файлы. WPF запрашивает
+            // CanExecute один раз и перезапрашивает только по событию CanExecuteChanged,
+            // поэтому без этой строки кнопка остаётся выключенной и после добавления файлов.
+            ExportBatchCommand.NotifyCanExecuteChanged();
         };
 
         // Список проблем заполняется из фонового отчёта, поэтому уведомление о его непустоте
@@ -152,6 +157,8 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
 
     [ObservableProperty]
     private string _outputFolder = string.Empty;
+
+    partial void OnOutputFolderChanged(string value) => OpenOutputFolderCommand.NotifyCanExecuteChanged();
 
     /// <summary>Перезаписывать ли уже существующие .vtf и .vmt в каталоге вывода.</summary>
     [ObservableProperty]
