@@ -24,6 +24,61 @@ public sealed record UpdateInstallPlan(
     string ScriptPath);
 
 /// <summary>
+/// Куда класть скачанное и куда распаковывать.
+///
+/// Обычно берётся <see cref="Default"/>: архив идёт в загрузки пользователя,
+/// распакованная версия — в папку программы в LOCALAPPDATA. Отдельный объект нужен,
+/// чтобы места можно было задать явно: это и проверки, и случай, когда загрузки недоступны.
+/// </summary>
+/// <param name="DownloadFolder">Куда скачать архив релиза.</param>
+/// <param name="ExtractionRoot">Корень, внутри которого появится папка распакованной версии.</param>
+/// <param name="ScriptFolder">Куда положить скрипт замены. Скрипт удаляет себя после работы.</param>
+public sealed record UpdateInstallTargets(string DownloadFolder, string ExtractionRoot, string ScriptFolder)
+{
+    /// <summary>Идентификатор известной папки «Загрузки»: её можно переместить, поэтому берём из реестра.</summary>
+    private const string DownloadsFolderRegistryValue = "{374DE290-123F-4565-9164-39C4925E467B}";
+
+    private const string UserShellFoldersKey =
+        @"HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders";
+
+    /// <summary>Обычные места: загрузки пользователя, папка программы в LOCALAPPDATA и временная папка.</summary>
+    public static UpdateInstallTargets Default => new(
+        ResolveDownloadsFolder(),
+        Path.Combine(
+            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+            "GModMaterialStudio"),
+        Path.GetTempPath());
+
+    /// <summary>
+    /// Папка загрузок. Её положение берётся из реестра: пользователь мог перенести её
+    /// на другой диск, и тогда путь по умолчанию указывал бы в никуда.
+    /// </summary>
+    private static string ResolveDownloadsFolder()
+    {
+        try
+        {
+            if (Registry.GetValue(UserShellFoldersKey, DownloadsFolderRegistryValue, null) is string value &&
+                !string.IsNullOrWhiteSpace(value))
+            {
+                var expanded = Environment.ExpandEnvironmentVariables(value);
+                if (Directory.Exists(expanded))
+                {
+                    return expanded;
+                }
+            }
+        }
+        catch (Exception ex) when (ex is SecurityException or IOException or UnauthorizedAccessException)
+        {
+            // Реестр недоступен — не беда, ниже есть запасной путь.
+        }
+
+        return Path.Combine(
+            Environment.GetFolderPath(Environment.SpecialFolder.UserProfile),
+            "Downloads");
+    }
+}
+
+/// <summary>
 /// Скачивает архив релиза, распаковывает его и готовит замену файла.
 ///
 /// Замена делается отдельным скриптом PowerShell, и иначе нельзя: Windows не позволяет
@@ -35,12 +90,6 @@ public sealed record UpdateInstallPlan(
 /// </summary>
 public static class UpdateInstaller
 {
-    /// <summary>Идентификатор известной папки «Загрузки»: её можно переместить, поэтому берём из реестра.</summary>
-    private const string DownloadsFolderRegistryValue = "{374DE290-123F-4565-9164-39C4925E467B}";
-
-    private const string UserShellFoldersKey =
-        @"HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders";
-
     private static readonly HttpClient Client = CreateClient();
 
     /// <summary>
@@ -51,12 +100,19 @@ public static class UpdateInstaller
 
     /// <summary>
     /// Скачивает архив обновления и распаковывает его. Владеет скачанным файлом вызывающий код:
-    /// архив намеренно остаётся в загрузках, чтобы его можно было поставить руками.
+    /// архив намеренно остаётся на диске, чтобы его можно было поставить руками.
     /// </summary>
+    /// <param name="update">Результат проверки с ссылкой на архив.</param>
+    /// <param name="progress">Прогресс скачивания в процентах.</param>
+    /// <param name="cancellationToken">Отмена скачивания.</param>
+    /// <param name="targets">
+    /// Куда скачивать и распаковывать. null — обычные места пользователя.
+    /// </param>
     public static async Task<UpdateInstallPlan> PrepareAsync(
         UpdateCheckResult update,
         IProgress<double>? progress,
-        CancellationToken cancellationToken)
+        CancellationToken cancellationToken,
+        UpdateInstallTargets? targets = null)
     {
         ArgumentNullException.ThrowIfNull(update);
 
@@ -65,7 +121,10 @@ public static class UpdateInstaller
             throw new InvalidOperationException("В релизе нет файла для скачивания.");
         }
 
-        var downloads = GetDownloadsFolder();
+        targets ??= UpdateInstallTargets.Default;
+        Directory.CreateDirectory(targets.DownloadFolder);
+
+        var downloads = targets.DownloadFolder;
         var archiveName = string.IsNullOrWhiteSpace(update.AssetName)
             ? "GModMaterialStudio-update.zip"
             : update.AssetName;
@@ -78,13 +137,9 @@ public static class UpdateInstaller
         var target = Environment.ProcessPath
                      ?? throw new InvalidOperationException("Не удалось определить путь к запущенной программе.");
 
-        // Распаковываем в свою папку в LOCALAPPDATA, каждый раз заново:
+        // Распаковываем в свою папку, каждый раз заново:
         // остатки прошлой версии не должны смешиваться с новой.
-        var root = Path.Combine(
-            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-            "GModMaterialStudio");
-
-        var extracted = Path.Combine(root, $"app-{version}");
+        var extracted = Path.Combine(targets.ExtractionRoot, $"app-{version}");
         if (Directory.Exists(extracted))
         {
             Directory.Delete(extracted, recursive: true);
@@ -94,8 +149,10 @@ public static class UpdateInstaller
         ZipFile.ExtractToDirectory(archivePath, extracted, overwriteFiles: true);
 
         var newExecutable = FindExecutable(extracted, Path.GetFileName(target));
+
+        Directory.CreateDirectory(targets.ScriptFolder);
         var scriptPath = Path.Combine(
-            Path.GetTempPath(),
+            targets.ScriptFolder,
             $"gmod-material-studio-update-{Guid.NewGuid():N}.ps1");
 
         // Скрипт обязательно пишется в UTF-8 с меткой порядка байтов. Windows PowerShell
@@ -239,37 +296,6 @@ public static class UpdateInstaller
             path => string.Equals(Path.GetFileName(path), preferredName, StringComparison.OrdinalIgnoreCase));
 
         return exact ?? executables[0];
-    }
-
-    /// <summary>
-    /// Папка загрузок. Её положение берётся из реестра: пользователь мог перенести её
-    /// на другой диск, и тогда путь по умолчанию указывал бы в никуда.
-    /// </summary>
-    private static string GetDownloadsFolder()
-    {
-        try
-        {
-            if (Registry.GetValue(UserShellFoldersKey, DownloadsFolderRegistryValue, null) is string value &&
-                !string.IsNullOrWhiteSpace(value))
-            {
-                var expanded = Environment.ExpandEnvironmentVariables(value);
-                if (Directory.Exists(expanded))
-                {
-                    return expanded;
-                }
-            }
-        }
-        catch (Exception ex) when (ex is SecurityException or IOException or UnauthorizedAccessException)
-        {
-            // Реестр недоступен — не беда, ниже есть запасной путь.
-        }
-
-        var fallback = Path.Combine(
-            Environment.GetFolderPath(Environment.SpecialFolder.UserProfile),
-            "Downloads");
-
-        Directory.CreateDirectory(fallback);
-        return fallback;
     }
 
     private static string Escape(string value) => value.Replace("'", "''", StringComparison.Ordinal);
