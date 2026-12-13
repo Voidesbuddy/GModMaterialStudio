@@ -1,10 +1,10 @@
-namespace GmodMaterialStudio.Core.Export;
-
 using GmodMaterialStudio.Core.Models;
 using GmodMaterialStudio.Core.Processing;
 using GmodMaterialStudio.Core.Vmt;
 using GmodMaterialStudio.Core.Vtf;
 using SkiaSharp;
+
+namespace GmodMaterialStudio.Core.Export;
 
 /// <summary>
 /// Пакетная запись материалов на диск: <c>.vtf</c> для albedo, <c>.vtf</c> для карты нормалей

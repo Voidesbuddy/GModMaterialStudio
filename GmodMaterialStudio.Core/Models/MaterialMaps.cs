@@ -1,6 +1,6 @@
-namespace GmodMaterialStudio.Core.Models;
-
 using SkiaSharp;
+
+namespace GmodMaterialStudio.Core.Models;
 
 /// <summary>
 /// Готовые карты одного материала. Все три одного размера и в BGRA8888,

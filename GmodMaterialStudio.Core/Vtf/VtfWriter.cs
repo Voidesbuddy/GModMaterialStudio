@@ -1,9 +1,9 @@
-namespace GmodMaterialStudio.Core.Vtf;
-
 using BCnEncoder.Encoder;
 using BCnEncoder.Shared;
 using GmodMaterialStudio.Core.Processing;
 using SkiaSharp;
+
+namespace GmodMaterialStudio.Core.Vtf;
 
 /// <summary>
 /// Что и как писать в VTF.

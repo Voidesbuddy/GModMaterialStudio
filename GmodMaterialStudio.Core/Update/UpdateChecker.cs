@@ -1,7 +1,7 @@
-namespace GmodMaterialStudio.Core.Update;
-
 using System.Net;
 using System.Text.Json;
+
+namespace GmodMaterialStudio.Core.Update;
 
 /// <summary>
 /// Спрашивает у GitHub последний релиз и сравнивает его версию с текущей.

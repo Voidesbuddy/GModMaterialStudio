@@ -1,6 +1,6 @@
-namespace GmodMaterialStudio.Core.Processing;
-
 using SkiaSharp;
+
+namespace GmodMaterialStudio.Core.Processing;
 
 /// <summary>
 /// Цветокоррекция пикселей. Работает по straight-альфе: гамма, яркость и контраст

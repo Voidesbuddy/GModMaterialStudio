@@ -1,7 +1,7 @@
-namespace GmodMaterialStudio.Core.Processing;
-
 using System.IO;
 using SkiaSharp;
+
+namespace GmodMaterialStudio.Core.Processing;
 
 /// <summary>
 /// Единая точка чтения изображений с диска. Отдельный класс нужен потому, что SkiaSharp

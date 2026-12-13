@@ -1,8 +1,8 @@
-namespace GmodMaterialStudio.Core.Models;
-
 using System.IO;
 using CommunityToolkit.Mvvm.ComponentModel;
 using SkiaSharp;
+
+namespace GmodMaterialStudio.Core.Models;
 
 /// <summary>
 /// Один исходник в списке слева: путь, настройки и результат генерации.

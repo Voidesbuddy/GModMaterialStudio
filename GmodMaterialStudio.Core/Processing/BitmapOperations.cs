@@ -1,6 +1,6 @@
-namespace GmodMaterialStudio.Core.Processing;
-
 using SkiaSharp;
+
+namespace GmodMaterialStudio.Core.Processing;
 
 /// <summary>
 /// Общие операции над <see cref="SKBitmap"/>. Конвейер везде работает в BGRA8888:

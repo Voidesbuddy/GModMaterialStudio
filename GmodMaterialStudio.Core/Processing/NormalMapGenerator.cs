@@ -1,7 +1,7 @@
-namespace GmodMaterialStudio.Core.Processing;
-
 using GmodMaterialStudio.Core.Models;
 using SkiaSharp;
+
+namespace GmodMaterialStudio.Core.Processing;
 
 /// <summary>
 /// Генерация карты нормалей из яркости исходной текстуры.

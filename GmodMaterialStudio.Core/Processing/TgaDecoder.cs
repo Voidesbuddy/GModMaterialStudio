@@ -1,7 +1,7 @@
-namespace GmodMaterialStudio.Core.Processing;
-
 using System.IO;
 using SkiaSharp;
+
+namespace GmodMaterialStudio.Core.Processing;
 
 /// <summary>
 /// Декодер Targa. SkiaSharp TGA не читает: <c>SKBitmap.Decode</c> на .tga возвращает null,

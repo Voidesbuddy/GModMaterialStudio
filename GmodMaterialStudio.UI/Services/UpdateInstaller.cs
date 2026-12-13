@@ -1,5 +1,3 @@
-namespace GmodMaterialStudio.UI.Services;
-
 using System.Diagnostics;
 using System.IO;
 using System.IO.Compression;
@@ -7,6 +5,8 @@ using System.Net.Http;
 using System.Security;
 using GmodMaterialStudio.Core.Update;
 using Microsoft.Win32;
+
+namespace GmodMaterialStudio.UI.Services;
 
 /// <summary>
 /// Что подготовлено к установке: где лежит архив, куда распакован, что и куда копировать.

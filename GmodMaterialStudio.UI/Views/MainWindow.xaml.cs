@@ -1,10 +1,10 @@
-namespace GmodMaterialStudio.UI.Views;
-
 using System.IO;
 using System.Windows;
 using System.Windows.Media;
 using GmodMaterialStudio.Core.Processing;
 using GmodMaterialStudio.UI.ViewModels;
+
+namespace GmodMaterialStudio.UI.Views;
 
 /// <summary>
 /// Главное окно. В code-behind остаётся только то, что не выражается в XAML:

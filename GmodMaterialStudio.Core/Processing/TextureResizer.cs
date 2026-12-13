@@ -1,6 +1,6 @@
-namespace GmodMaterialStudio.Core.Processing;
-
 using SkiaSharp;
+
+namespace GmodMaterialStudio.Core.Processing;
 
 /// <summary>
 /// Приведение размера к степени двойки. Здесь только геометрия;

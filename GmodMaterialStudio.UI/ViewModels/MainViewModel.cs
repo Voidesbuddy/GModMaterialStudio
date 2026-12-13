@@ -1,5 +1,3 @@
-namespace GmodMaterialStudio.UI.ViewModels;
-
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Diagnostics;
@@ -17,6 +15,8 @@ using GmodMaterialStudio.Core.Processing;
 using GmodMaterialStudio.Core.Update;
 using GmodMaterialStudio.UI.Services;
 using SkiaSharp;
+
+namespace GmodMaterialStudio.UI.ViewModels;
 
 /// <summary>
 /// Состояние главного окна. Логики обработки изображений здесь нет:

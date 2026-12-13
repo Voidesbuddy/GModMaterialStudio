@@ -1,7 +1,7 @@
-namespace GmodMaterialStudio.UI.ViewModels;
-
 using CommunityToolkit.Mvvm.ComponentModel;
 using GmodMaterialStudio.Core.Models;
+
+namespace GmodMaterialStudio.UI.ViewModels;
 
 /// <summary>
 /// Наблюдаемая обёртка над <see cref="GenerationSettings"/> для привязок в XAML.

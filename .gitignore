@@ -41,3 +41,4 @@ desktop.ini
 .icogen/
 *.extract/
 smoke_*.log
+.release/

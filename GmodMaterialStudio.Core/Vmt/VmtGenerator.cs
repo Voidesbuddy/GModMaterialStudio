@@ -1,6 +1,6 @@
-namespace GmodMaterialStudio.Core.Vmt;
-
 using GmodMaterialStudio.Core.Models;
+
+namespace GmodMaterialStudio.Core.Vmt;
 
 /// <summary>
 /// Всё, что нужно для сборки текста .vmt.

@@ -1,10 +1,10 @@
-namespace GmodMaterialStudio.UI.ViewModels;
-
 using System.ComponentModel;
 using System.Windows.Media.Imaging;
 using CommunityToolkit.Mvvm.ComponentModel;
 using GmodMaterialStudio.Core.Models;
 using GmodMaterialStudio.UI.Services;
+
+namespace GmodMaterialStudio.UI.ViewModels;
 
 /// <summary>
 /// Строка списка файлов. Обёртка нужна по одной причине: WPF не умеет рисовать SKBitmap,

@@ -1,7 +1,8 @@
-namespace GmodMaterialStudio.UI.Services;
-
 using System.IO;
 using Microsoft.Win32;
+
+namespace GmodMaterialStudio.UI.Services;
+
 /// <summary>
 /// Реализация выбора файлов через стандартные диалоги Windows.
 /// </summary>

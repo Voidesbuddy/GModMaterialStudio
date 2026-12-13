@@ -1,6 +1,6 @@
-namespace GmodMaterialStudio.UI;
-
 using System.Windows;
+
+namespace GmodMaterialStudio.UI;
 
 /// <summary>
 /// Точка входа приложения. StartupUri в App.xaml открывает Views/MainWindow.xaml.

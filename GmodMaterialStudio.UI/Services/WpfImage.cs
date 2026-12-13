@@ -1,10 +1,10 @@
-namespace GmodMaterialStudio.UI.Services;
-
 using System.IO;
 using System.Runtime.InteropServices;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using SkiaSharp;
+
+namespace GmodMaterialStudio.UI.Services;
 
 /// <summary>
 /// Мост между пикселями Skia и WPF. Skia про WPF ничего не знает,

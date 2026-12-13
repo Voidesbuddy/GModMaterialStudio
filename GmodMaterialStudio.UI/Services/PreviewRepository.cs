@@ -1,8 +1,8 @@
-namespace GmodMaterialStudio.UI.Services;
-
 using GmodMaterialStudio.Core.Models;
 using GmodMaterialStudio.Core.Processing;
 using SkiaSharp;
+
+namespace GmodMaterialStudio.UI.Services;
 
 /// <summary>
 /// Готовит изображения для предпросмотра. Работает целиком на стороне UI и держит

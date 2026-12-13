@@ -1,6 +1,6 @@
-namespace GmodMaterialStudio.Core.Export;
-
 using GmodMaterialStudio.Core.Models;
+
+namespace GmodMaterialStudio.Core.Export;
 
 /// <summary>
 /// Что и куда писать. Настройки генерации берутся из каждого элемента списка,

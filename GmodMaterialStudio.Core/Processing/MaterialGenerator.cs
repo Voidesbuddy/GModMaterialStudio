@@ -1,7 +1,7 @@
-namespace GmodMaterialStudio.Core.Processing;
-
 using GmodMaterialStudio.Core.Models;
 using SkiaSharp;
+
+namespace GmodMaterialStudio.Core.Processing;
 
 /// <summary>
 /// Собирает все три карты материала из одного исходника. Единственное место, где известен
