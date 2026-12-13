@@ -591,10 +591,10 @@
                                   SelectedValue="{Binding Settings.SurfaceProp, Mode=TwoWay}"
                                   Margin="0,0,0,8" />
 
-                        <CheckBox Content="Генерировать карту нормалей"
+                        <CheckBox Content="Вшивать маску бликов в альфу карты нормалей"
                                   Style="{StaticResource AppCheckBoxStyle}"
                                   IsChecked="{Binding Settings.EmbedSpecularInNormalAlpha, Mode=TwoWay}"
-                                  ToolTip="Маска бликов вшивается в альфа-канал карты нормалей ($normalmapalphaenvmapmask)" />
+                                  ToolTip="Маска бликов записывается в альфа-канал карты нормалей вместо отдельной текстуры ($normalmapalphaenvmapmask)" />
                         <CheckBox Content="Добавлять $envmap и $envmaptint"
                                   Style="{StaticResource AppCheckBoxStyle}"
                                   IsChecked="{Binding Settings.GenerateEnvMap, Mode=TwoWay}" />
@@ -625,9 +625,10 @@
                                     Width="32" />
                         </Grid>
 
-                        <TextBlock Text="$surfaceprop" Style="{StaticResource FieldLabelStyle}" />
+                        <TextBlock Text="Каталог материалов" Style="{StaticResource FieldLabelStyle}" />
                         <TextBox Style="{StaticResource MonoTextBoxStyle}"
-                                 Text="{Binding Settings.SurfaceProp, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                                 Text="{Binding Settings.OutputDirectory, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                 ToolTip="Путь внутри аддона, он же путь в .vmt: materials/имя_аддона" />
 
                         <TextBlock Text="Суффикс карты нормалей" Style="{StaticResource FieldLabelStyle}" />
                         <TextBox Style="{StaticResource MonoTextBoxStyle}"

@@ -83,6 +83,13 @@ public sealed partial class ObservableGenerationSettings : ObservableObject
     [ObservableProperty]
     private string _surfaceProp = SurfacePropCatalog.Default.Name;
 
+    /// <summary>
+    /// Путь внутри аддона, куда попадут .vtf и .vmt, например <c>materials/gmod_material_studio</c>.
+    /// Именно этот путь прописывается в .vmt, поэтому он должен начинаться с materials.
+    /// </summary>
+    [ObservableProperty]
+    private string _outputDirectory = "materials/gmod_material_studio";
+
     [ObservableProperty]
     private bool _generateVmt = true;
 
@@ -119,6 +126,7 @@ public sealed partial class ObservableGenerationSettings : ObservableObject
             ForceDxt5 = settings.ForceDxt5,
             Shader = settings.Shader,
             SurfaceProp = settings.SurfaceProp,
+            OutputDirectory = settings.OutputDirectory,
             GenerateVmt = settings.GenerateVmt,
             GenerateEnvMap = settings.GenerateEnvMap,
             EmbedSpecularInNormalAlpha = settings.EmbedSpecularInNormalAlpha,
@@ -154,6 +162,7 @@ public sealed partial class ObservableGenerationSettings : ObservableObject
 
         settings.Shader = Shader;
         settings.SurfaceProp = SurfaceProp;
+        settings.OutputDirectory = OutputDirectory;
         settings.GenerateVmt = GenerateVmt;
         settings.GenerateEnvMap = GenerateEnvMap;
         settings.EmbedSpecularInNormalAlpha = EmbedSpecularInNormalAlpha;

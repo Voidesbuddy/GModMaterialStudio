@@ -15,9 +15,9 @@
 
   <!-- Данные о продукте: попадают в свойства exe и в окно «О программе» проводника. -->
   <PropertyGroup>
-    <Version>1.0.0</Version>
-    <AssemblyVersion>1.0.0.0</AssemblyVersion>
-    <FileVersion>1.0.0.0</FileVersion>
+    <Version>1.0.1</Version>
+    <AssemblyVersion>1.0.1.0</AssemblyVersion>
+    <FileVersion>1.0.1.0</FileVersion>
     <Product>GMod Material Studio</Product>
     <AssemblyTitle>GMod Material Studio</AssemblyTitle>
     <Description>Конвертер изображений в материалы Source: карта нормалей, карта бликов, VTF 7.4 и .vmt</Description>
