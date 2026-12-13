@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>GmodMaterialStudio.UI</RootNamespace>
+    <AssemblyName>GmodMaterialStudio.UI</AssemblyName>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <!-- Значок exe: тот же логотип, что и в окне. Собран из gmod_material_studio_logo.svg
+         в семи размерах (16…256), поэтому не мылится ни в панели задач, ни в крупном виде. -->
+    <ApplicationIcon>app.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Ресурс нужен отдельно от ApplicationIcon: по нему окно берёт свою иконку. -->
+    <Resource Include="app.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\GmodMaterialStudio.Core\GmodMaterialStudio.Core.csproj" />
+  </ItemGroup>
+
+  <!-- Портативная сборка должна давать ровно один файл. Символы нативной библиотеки Skia
+       (libSkiaSharp.pdb, около 80 МБ) приходят из пакета SkiaSharp.NativeAssets.Win32
+       и не убираются ни DebugType=none, ни DebugSymbols=false, поэтому удаляем их из
+       каталога публикации отдельным шагом. Для запуска они не нужны. -->
+  <Target Name="RemoveDebugSymbolsFromPublish" AfterTargets="Publish">
+    <ItemGroup>
+      <SymbolsToDelete Include="$(PublishDir)**\*.pdb" />
+    </ItemGroup>
+    <Delete Files="@(SymbolsToDelete)" ContinueOnError="true" />
+  </Target>
+
+</Project>

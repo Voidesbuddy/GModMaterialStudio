@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>GmodMaterialStudio.Core</RootNamespace>
+    <AssemblyName>GmodMaterialStudio.Core</AssemblyName>
+    <!-- Core не знает ничего о WPF и не должен: это позволяет тестировать обработку без UI-потока. -->
+    <UseWPF>false</UseWPF>
+    <UseWindowsForms>false</UseWindowsForms>
+    <!-- Skia не отдаёт пиксели управляемым массивом, поэтому копирование строк и проверка
+         альфы идут через указатель. Это осознанный обмен: лишняя копия текстуры 2048x2048
+         стоила бы 16 МБ и полный проход на каждое действие. -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="SkiaSharp" />
+    <PackageReference Include="BCnEncoder.Net" />
+    <!-- Только ObservableObject из toolkit: netstandard2.0, без единой ссылки на WPF. -->
+    <PackageReference Include="CommunityToolkit.Mvvm" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,33 @@
+<Project>
+
+  <!-- Общие настройки для всех проектов решения. Ничего специфичного для WPF здесь быть не должно,
+       только языковой уровень и качество кода, одинаковые для Core и UI. -->
+  <PropertyGroup>
+    <LangVersion>14.0</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <AnalysisLevel>latest-recommended</AnalysisLevel>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <InvariantGlobalization>false</InvariantGlobalization>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+  </PropertyGroup>
+
+  <!-- Данные о продукте: попадают в свойства exe и в окно «О программе» проводника. -->
+  <PropertyGroup>
+    <Version>1.0.0</Version>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <FileVersion>1.0.0.0</FileVersion>
+    <Product>GMod Material Studio</Product>
+    <AssemblyTitle>GMod Material Studio</AssemblyTitle>
+    <Description>Конвертер изображений в материалы Source: карта нормалей, карта бликов, VTF 7.4 и .vmt</Description>
+    <Company>GMod Toolset</Company>
+    <Copyright>Copyright © GMod Toolset</Copyright>
+  </PropertyGroup>
+
+  <!-- TreatWarningsAsErrors включаем только для Release-сборки в CI, в Debug он мешает работе в Blend. -->
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+
+</Project>

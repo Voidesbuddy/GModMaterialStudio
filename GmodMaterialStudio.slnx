@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="GmodMaterialStudio.Core/GmodMaterialStudio.Core.csproj" />
+  <Project Path="GmodMaterialStudio.UI/GmodMaterialStudio.UI.csproj" />
+</Solution>

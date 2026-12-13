@@ -1,0 +1,15 @@
+<Application x:Class="GmodMaterialStudio.UI.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             StartupUri="Views/MainWindow.xaml">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <!-- Палитра, стили контролов и логотип. Конвертеров здесь нет: вкладки предпросмотра
+                     привязаны к bool-свойствам, а BoolToVis объявлен прямо в ресурсах окна. -->
+                <ResourceDictionary Source="Styles/Theme.xaml" />
+                <ResourceDictionary Source="Styles/Logo.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

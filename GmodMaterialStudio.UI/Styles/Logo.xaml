@@ -1,0 +1,132 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!--
+        Логотип приложения в векторном виде.
+
+        Исходник — gmod_material_studio_logo.svg рядом с проектом, и это по-прежнему
+        единственный источник правды для отрисовки. WPF не умеет показывать SVG,
+        а тянуть ради одной картинки рендерер SVG в зависимости не хочется, поэтому
+        геометрия перенесена сюда вручную: она простая и переносится один к одному.
+
+        Координаты оставлены в системе SVG (viewBox 0 0 120 120), а масштаб задаётся
+        размером Image при показе. Так логотип остаётся резким на любом DPI.
+
+        Размеры штрихов и штриховка совпадают с SVG: пунктир «6 4» при толщине 2
+        в WPF записывается как Dashes="3 2", потому что там длина штриха измеряется
+        в толщинах пера.
+    -->
+
+    <DrawingImage x:Key="AppLogoImage">
+        <DrawingImage.Drawing>
+            <DrawingGroup>
+
+                <!-- Подложка: скруглённый квадрат с акцентной обводкой -->
+                <GeometryDrawing Brush="#1E1E24">
+                    <GeometryDrawing.Pen>
+                        <Pen Brush="#1194F0" Thickness="3" />
+                    </GeometryDrawing.Pen>
+                    <GeometryDrawing.Geometry>
+                        <RectangleGeometry Rect="4,4,112,112" RadiusX="22" RadiusY="22" />
+                    </GeometryDrawing.Geometry>
+                </GeometryDrawing>
+
+                <!-- Пунктирная орбита -->
+                <GeometryDrawing>
+                    <GeometryDrawing.Pen>
+                        <Pen Brush="#2A2A34" Thickness="2">
+                            <Pen.DashStyle>
+                                <DashStyle Dashes="3 2" />
+                            </Pen.DashStyle>
+                        </Pen>
+                    </GeometryDrawing.Pen>
+                    <GeometryDrawing.Geometry>
+                        <EllipseGeometry Center="60,60" RadiusX="42" RadiusY="42" />
+                    </GeometryDrawing.Geometry>
+                </GeometryDrawing>
+
+                <!-- Верхний сектор: albedo, сплошной акцент -->
+                <GeometryDrawing Brush="#1194F0">
+                    <GeometryDrawing.Geometry>
+                        <PathGeometry Figures="M 60,60 L 28.8,42 A 36,36 0 0 1 91.2,42 Z" />
+                    </GeometryDrawing.Geometry>
+                </GeometryDrawing>
+
+                <!-- Левый сектор: карта нормалей, сине-фиолетовый градиент -->
+                <GeometryDrawing>
+                    <GeometryDrawing.Brush>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                            <GradientStop Color="#8080FF" Offset="0" />
+                            <GradientStop Color="#B86BFF" Offset="0.5" />
+                            <GradientStop Color="#5CE1E6" Offset="1" />
+                        </LinearGradientBrush>
+                    </GeometryDrawing.Brush>
+                    <GeometryDrawing.Geometry>
+                        <PathGeometry Figures="M 60,60 L 60,96 A 36,36 0 0 1 28.8,42 Z" />
+                    </GeometryDrawing.Geometry>
+                </GeometryDrawing>
+
+                <!-- Правый сектор: карта бликов, светлый градиент -->
+                <GeometryDrawing>
+                    <GeometryDrawing.Brush>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                            <GradientStop Color="#F2F3F5" Offset="0" />
+                            <GradientStop Color="#4B5563" Offset="1" />
+                        </LinearGradientBrush>
+                    </GeometryDrawing.Brush>
+                    <GeometryDrawing.Geometry>
+                        <PathGeometry Figures="M 60,60 L 91.2,42 A 36,36 0 0 1 60,96 Z" />
+                    </GeometryDrawing.Geometry>
+                </GeometryDrawing>
+
+                <!-- Блик на верхней грани. Полупрозрачность задана в самой кисти:
+                     у GeometryDrawing нет свойства Opacity. 0x73 — это 115 из 255, то есть 0.45. -->
+                <GeometryDrawing Brush="#73FFFFFF">
+                    <GeometryDrawing.Geometry>
+                        <EllipseGeometry Center="49,39" RadiusX="9" RadiusY="4.5">
+                            <EllipseGeometry.Transform>
+                                <RotateTransform Angle="-28" CenterX="49" CenterY="39" />
+                            </EllipseGeometry.Transform>
+                        </EllipseGeometry>
+                    </GeometryDrawing.Geometry>
+                </GeometryDrawing>
+
+                <!-- Внешний контур сферы -->
+                <GeometryDrawing>
+                    <GeometryDrawing.Pen>
+                        <Pen Brush="#FFFFFF" Thickness="2" />
+                    </GeometryDrawing.Pen>
+                    <GeometryDrawing.Geometry>
+                        <EllipseGeometry Center="60,60" RadiusX="36" RadiusY="36" />
+                    </GeometryDrawing.Geometry>
+                </GeometryDrawing>
+
+                <!-- Три радиуса -->
+                <GeometryDrawing>
+                    <GeometryDrawing.Pen>
+                        <Pen Brush="#FFFFFF" Thickness="2" StartLineCap="Round" EndLineCap="Round" />
+                    </GeometryDrawing.Pen>
+                    <GeometryDrawing.Geometry>
+                        <GeometryGroup>
+                            <LineGeometry StartPoint="60,60" EndPoint="28.8,42" />
+                            <LineGeometry StartPoint="60,60" EndPoint="91.2,42" />
+                            <LineGeometry StartPoint="60,60" EndPoint="60,96" />
+                        </GeometryGroup>
+                    </GeometryDrawing.Geometry>
+                </GeometryDrawing>
+
+                <!-- Центральный узел -->
+                <GeometryDrawing Brush="#1E1E24">
+                    <GeometryDrawing.Pen>
+                        <Pen Brush="#FFFFFF" Thickness="2" />
+                    </GeometryDrawing.Pen>
+                    <GeometryDrawing.Geometry>
+                        <EllipseGeometry Center="60,60" RadiusX="4.5" RadiusY="4.5" />
+                    </GeometryDrawing.Geometry>
+                </GeometryDrawing>
+
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+
+</ResourceDictionary>
