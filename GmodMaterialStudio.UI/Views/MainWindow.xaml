@@ -628,7 +628,7 @@
                         <TextBlock Text="Каталог материалов" Style="{StaticResource FieldLabelStyle}" />
                         <TextBox Style="{StaticResource MonoTextBoxStyle}"
                                  Text="{Binding Settings.OutputDirectory, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                                 ToolTip="Путь внутри аддона, он же путь в .vmt: materials/имя_аддона" />
+                                 ToolTip="Путь внутри аддона, обязательно начиная с materials, например materials/my_addon. Он же путь в .vmt, но уже без префикса materials: движок отсчитывает текстуры от этой папки." />
 
                         <TextBlock Text="Суффикс карты нормалей" Style="{StaticResource FieldLabelStyle}" />
                         <TextBox Style="{StaticResource MonoTextBoxStyle}"

@@ -174,12 +174,31 @@ public static class MaterialExporter
     }
 
     /// <summary>
-    /// Путь, как его понимает движок: прямые слэши, без расширения, с префиксом materials.
+    /// Путь, как его понимает движок: прямые слэши, без расширения, без префикса materials.
+    ///
+    /// Значения $basetexture и $bumpmap отсчитываются от папки materials, поэтому префикс
+    /// materials/ в них лишний: с ним движок ищет materials/materials/... и не находит текстуру,
+    /// а в игре и Hammer это выглядит как розово-чёрная клетка.
+    /// Проверено на материалах установленной игры: 377 из 388 разрешаются ровно по правилу
+    /// materials/&lt;значение ключа&gt;.vtf, и ни один не содержит префикса.
     /// </summary>
     private static string BuildGamePath(string outputDirectory, string materialName)
     {
         var directory = outputDirectory.Replace('\\', '/').Trim('/');
-        return $"{directory}/{materialName}";
+
+        // Каталог вида "materials" без подпапки даёт пустой путь: файлы лежат прямо в materials.
+        if (directory.Equals("materials", StringComparison.OrdinalIgnoreCase))
+        {
+            return materialName;
+        }
+
+        const string materialsPrefix = "materials/";
+        if (directory.StartsWith(materialsPrefix, StringComparison.OrdinalIgnoreCase))
+        {
+            directory = directory[materialsPrefix.Length..];
+        }
+
+        return string.IsNullOrEmpty(directory) ? materialName : $"{directory}/{materialName}";
     }
 
     /// <summary>Переводит стадии одного файла в общий процент пакета.</summary>

@@ -83,6 +83,16 @@ public static class MaterialGenerator
             return $"Неизвестный $surfaceprop: {settings.SurfaceProp}.";
         }
 
+        // Каталог задаёт путь и на диске внутри аддона, и в .vmt. Движок ищет текстуры только
+        // внутри папки materials, поэтому каталог обязан с неё начинаться. Иначе файлы запишутся
+        // туда, где игра их не найдёт, и материал окажется розово-чёрной клеткой.
+        var normalized = settings.OutputDirectory.Replace('\\', '/').Trim('/');
+        if (!normalized.Equals("materials", StringComparison.OrdinalIgnoreCase) &&
+            !normalized.StartsWith("materials/", StringComparison.OrdinalIgnoreCase))
+        {
+            return $"Каталог материалов должен начинаться с materials, например materials/my_addon (сейчас: {settings.OutputDirectory}).";
+        }
+
         return null;
     }
 
